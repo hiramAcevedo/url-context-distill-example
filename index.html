@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextDistill - Ejemplo de Conversion Web</title>
+<meta name="description" content="Pagina de ejemplo para probar la conversion de URLs con ContextDistill.">
+<meta property="og:title" content="ContextDistill - Ejemplo de Conversion Web">
+<meta property="og:description" content="Fixture de prueba para el conversor HTML/URL de ContextDistill.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav>
+<div class="nav-brand">ContextDistill</div>
+<div class="nav-links">
+<a href="#que-es">Que es</a>
+<a href="#conversion">Conversion</a>
+<a href="#arquitectura">Arquitectura</a>
+<a href="https://github.com/hiramacevedo/distill-vortex-zero">GitHub</a>
+</div>
+</nav>
+</header>
+
+<main>
+<article class="entry-content">
+
+<section class="hero">
+<img src="logo.png" alt="Logo ContextDistill" width="200" height="60">
+<h1>ContextDistill</h1>
+<p class="subtitle">Token-first document distillation to Markdown</p>
+</section>
+
+<section id="que-es">
+<h2>Que es ContextDistill</h2>
+<p>ContextDistill es un CLI local que transforma documentos en Markdown limpio.
+Soporta archivos <strong>.docx</strong>, <strong>.pdf</strong>, <strong>.html</strong>
+y <strong>URLs</strong> de articulos web como esta misma pagina.</p>
+
+<p>Todo corre en tu maquina. Sin llamadas a la nube, sin cuentas, sin telemetria.
+El resultado incluye un archivo Markdown, assets extraidos, y un manifiesto JSON
+con metadatos de la conversion.</p>
+</section>
+
+<section id="conversion">
+<h2>Como funciona la conversion de URLs</h2>
+<p>Cuando le pasas una URL a ContextDistill, el pipeline:</p>
+<ol>
+<li>Descarga el HTML de la pagina.</li>
+<li>Detecta el contenedor principal de contenido (ignorando navs, sidebars, footers).</li>
+<li>Extrae el texto como Markdown.</li>
+<li>Descarga las imagenes relevantes y las guarda en <code>assets/</code>.</li>
+<li>Genera un <code>manifest.json</code> con metadatos.</li>
+</ol>
+
+<h3>Comando de ejemplo</h3>
+<p>Para convertir esta pagina:</p>
+<pre><code>contextdstl convert "https://hiramacevedo.github.io/url-context-distill-example/" --out-dir ./example-outputs</code></pre>
+
+<h3>Imagenes de prueba</h3>
+<p>Esta pagina incluye imagenes reales que el converter deberia descargar y guardar:</p>
+<img src="diagram.png" alt="Diagrama de arquitectura simplificado" width="400" height="80">
+<p><em>Diagrama placeholder: en un caso real aqui iria el flujo del pipeline.</em></p>
+</section>
+
+<section id="arquitectura">
+<h2>Arquitectura resumida</h2>
+<p>El proyecto sigue un patron de pipeline:</p>
+<ul>
+<li><strong>CLI</strong> (cli.py): parsing de argumentos, barra de progreso.</li>
+<li><strong>Pipeline</strong> (pipeline.py): orquesta conversores y escribe manifest.json.</li>
+<li><strong>DOCXConverter</strong>: Pandoc + post-procesamiento.</li>
+<li><strong>PDFConverter</strong>: OCR local con glm-ocr o extraccion nativa.</li>
+<li><strong>HTMLConverter</strong>: trafilatura / BeautifulSoup / regex fallback.</li>
+</ul>
+
+<blockquote>
+<p>La ventaja principal frente a herramientas como MarkItDown es el OCR local
+sin dependencia de APIs remotas, la limpieza automatica de boilerplate,
+y la trazabilidad completa por pagina.</p>
+</blockquote>
+</section>
+
+<footer>
+<p><strong>Hiram Acevedo &mdash; &#24076;&#25289;&#26408; &middot; 2026</strong></p>
+<p>ContextDistill &mdash; Token-first document distillation to Markdown.</p>
+</footer>
+
+</article>
+</main>
+
+</body>
+</html>
